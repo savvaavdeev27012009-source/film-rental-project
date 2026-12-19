@@ -120,6 +120,71 @@
 
 Название фильма и его жанр вынесены в отдельную таблицу `films`, а не хранятся в каждой строке `copies` или `rental_items`. Если бы название хранилось в `rental_items`, оно повторялось бы в каждой брони. При изменении названия пришлось бы обновлять много строк и легко получить рассинхрон. С отдельной таблицей `films` название меняется в одном месте, а `copies` и `rental_items` ссылаются на него через `film_id` (в `copies`) и через цепочку `rental_items → copies → films`.
 
-## ER-диаграмма (будет добавлена в ДЗ 2)
+## ER-диаграмма
 
-В ДЗ 2 сюда будет добавлен блок Mermaid `erDiagram` с фактической схемой.
+```mermaid
+erDiagram
+    CLIENTS ||--o{ RENTALS : "оформляет"
+    EMPLOYEES ||--o{ RENTALS : "оформляет"
+    FILMS ||--o{ COPIES : "имеет"
+    RENTALS ||--o{ RENTAL_ITEMS : "содержит"
+    COPIES ||--o{ RENTAL_ITEMS : "входит в"
+
+    CLIENTS {
+        bigint id PK
+        varchar full_name
+        varchar phone
+        varchar email
+        timestamptz created_at
+    }
+    EMPLOYEES {
+        bigint id PK
+        varchar full_name
+        varchar position
+        date hired_at
+    }
+    FILMS {
+        bigint id PK
+        varchar title
+        smallint release_year
+        varchar genre
+        smallint duration_minutes
+    }
+    COPIES {
+        bigint id PK
+        bigint film_id FK
+        varchar inventory_number
+        varchar condition
+    }
+    RENTALS {
+        bigint id PK
+        bigint client_id FK
+        bigint employee_id FK
+        date rental_date
+        date due_date
+        date return_date
+        varchar status
+    }
+    RENTAL_ITEMS {
+        bigint id PK
+        bigint rental_id FK
+        bigint copy_id FK
+        timestamptz issued_at
+    }
+```
+
+## Результаты ДЗ 2
+
+Количество строк после `seed.sql`:
+- clients - 20
+- employees - 20
+- films - 20
+- copies - 32
+- rentals - 24
+- rental_items - 24
+
+Проверки ограничений:
+1. `INSERT INTO rental_items (rental_id, copy_id) VALUES (1, 9999);`
+   Отклонено внешним ключом `rental_items_copy_id_fkey` (SQL state 23503): экземпляра 9999 нет в `copies`.
+2. `INSERT INTO clients (full_name, phone) VALUES ('Дубль', '+7-900-000-0001');`
+   Отклонено уникальным ограничением `clients_phone_key` (SQL state 23505): телефон уже существует.
