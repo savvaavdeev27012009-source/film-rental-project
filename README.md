@@ -176,12 +176,12 @@ erDiagram
 ## Результаты ДЗ 2
 
 Количество строк после `seed.sql`:
-- clients — 20
-- employees — 20
-- films — 20
-- copies — 32
-- rentals — 24
-- rental_items — 24
+- clients - 20
+- employees - 20
+- films - 20
+- copies - 32
+- rentals - 24
+- rental_items - 24
 
 Проверки ограничений:
 1. `INSERT INTO rental_items (rental_id, copy_id) VALUES (1, 9999);`
