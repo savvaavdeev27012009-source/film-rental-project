@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кадр | Прокат фильмов</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <!-- Логотип: киноаппарат на штативе + луч + слово «Кадр» -->
+      <div class="logo" aria-label="Логотип Кадр">
+        <svg class="logo-camera" viewBox="0 0 100 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- видоискатель слева -->
+          <path d="M2 22 L14 26 V34 L2 40 Z" />
+          <!-- две катушки сверху -->
+          <circle cx="30" cy="13" r="11" />
+          <circle cx="30" cy="13" r="4" />
+          <circle cx="54" cy="13" r="11" />
+          <circle cx="54" cy="13" r="4" />
+          <!-- корпус -->
+          <rect x="14" y="24" width="52" height="26" rx="4" />
+          <!-- панель индикаторов -->
+          <rect x="21" y="30" width="28" height="11" rx="2.5" />
+          <rect x="24" y="33.5" width="14" height="4" rx="1.2" fill="currentColor" stroke="none" opacity="0.75" />
+          <circle cx="49" cy="35.5" r="2.3" fill="currentColor" stroke="none" />
+          <circle cx="55.5" cy="35.5" r="2.3" opacity="0.55" />
+          <!-- раструб объектива справа -->
+          <path d="M66 29 L86 20 V54 L66 42 Z" />
+          <line x1="86" y1="19" x2="86" y2="55" />
+
+          <!-- штатив / палочки, на которых стоит камера -->
+          <rect x="35" y="50" width="10" height="4" rx="1" />
+          <path d="M36 54 L25 68" />
+          <path d="M40 54 V69" />
+          <path d="M44 54 L55 68" />
+          <path d="M30 62 H50" />
+        </svg>
+
+        <div class="logo-beam">
+          <span class="logo-word">Кадр</span>
+        </div>
+      </div>
+      <span class="divider">|</span>
+      <span class="brand-sub">Прокат фильмов</span>
+    </div>
+
+    <div class="header-right">
+      <nav class="nav" aria-label="Навигация по странице">
+        <a href="#catalog">К каталогу</a>
+        <a href="#report">К отчёту</a>
+      </nav>
+
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Переключить тему" title="Включить тёмную тему">
+        <svg class="icon theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <span class="theme-label">Тёмная</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Блок 1: Каталог экземпляров -->
+    <section id="catalog" class="panel catalog-panel">
+      <div class="panel-header">
+        <h1>Экземпляры</h1>
+        <label class="search-box">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            name="search"
+            placeholder="Поиск по названию"
+            disabled
+            aria-label="Поиск по названию фильма"
+          />
+        </label>
+      </div>
+
+      <ul id="copy-list" class="copy-list">
+        <li class="copy-row selected" data-copy-id="17" data-film-title="Северный ветер" data-status="free">
+          <input type="checkbox" checked disabled aria-label="Выбрать диск № 17" />
+          <svg class="icon copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" />
+            <path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" />
+          </svg>
+          <span class="copy-num">№ 17</span>
+          <span class="copy-title">Северный ветер</span>
+          <span class="badge badge-free">Свободен</span>
+        </li>
+        <li class="copy-row selected" data-copy-id="22" data-film-title="Город на воде" data-status="free">
+          <input type="checkbox" checked disabled aria-label="Выбрать диск № 22" />
+          <svg class="icon copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" />
+            <path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" />
+          </svg>
+          <span class="copy-num">№ 22</span>
+          <span class="copy-title">Город на воде</span>
+          <span class="badge badge-free">Свободен</span>
+        </li>
+        <li class="copy-row" data-copy-id="31" data-film-title="Тихая бухта" data-status="free">
+          <input type="checkbox" disabled aria-label="Выбрать диск № 31" />
+          <svg class="icon copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" />
+            <path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" />
+          </svg>
+          <span class="copy-num">№ 31</span>
+          <span class="copy-title">Тихая бухта</span>
+          <span class="badge badge-free">Свободен</span>
+        </li>
+        <li class="copy-row" data-copy-id="19" data-film-title="Тихая бухта" data-status="busy">
+          <input type="checkbox" disabled aria-label="Диск № 19 занят" />
+          <svg class="icon copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2" />
+          </svg>
+          <span class="copy-num">№ 19</span>
+          <span class="copy-title">Тихая бухта</span>
+          <span class="badge badge-busy">На руках</span>
+        </li>
+        <li class="copy-row" data-copy-id="11" data-film-title="Письмо из прошлого" data-status="busy">
+          <input type="checkbox" disabled aria-label="Диск № 11 занят" />
+          <svg class="icon copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2" />
+          </svg>
+          <span class="copy-num">№ 11</span>
+          <span class="copy-title">Письмо из прошлого</span>
+          <span class="badge badge-busy">На руках</span>
+        </li>
+        <li class="copy-row" data-copy-id="14" data-film-title="Тайна старого парка" data-status="busy">
+          <input type="checkbox" disabled aria-label="Диск № 14 занят" />
+          <svg class="icon copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2" />
+          </svg>
+          <span class="copy-num">№ 14</span>
+          <span class="copy-title">Тайна старого парка</span>
+          <span class="badge badge-busy">На руках</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Блок 2: Форма операции -->
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <h1 id="form-title">Новая бронь</h1>
+      <form id="rental-form">
+        <label class="field">
+          <span>Клиент</span>
+          <div class="select-wrap">
+            <svg class="icon select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+            </svg>
+            <select id="client-select" name="client_id" disabled>
+              <option value="1" selected>Анна Белова</option>
+              <option value="2">Борис Орлов</option>
+              <option value="3">Вера Соколова</option>
+              <option value="4">Глеб Морозов</option>
+            </select>
+          </div>
+        </label>
+
+        <div class="selected-info">
+          <span>Выбраны диски</span>
+          <strong id="selected-copies">№ 17, № 22</strong>
+        </div>
+
+        <button id="submit-btn" type="submit" class="btn-primary" disabled>
+          Оформить бронь
+        </button>
+        <p class="hint" id="form-hint">Кнопка и поиск станут активными в ДЗ 8.</p>
+        <div id="form-message" class="form-message" hidden></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Блок 3: Отчёт -->
+  <section id="report" class="panel report-panel" aria-labelledby="report-title">
+    <div class="panel-header">
+      <h1 id="report-title">Брони за ноябрь 2026</h1>
+      <span class="report-note">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+          <line x1="16" x2="16" y1="2" y2="6" />
+          <line x1="8" x2="8" y1="2" y2="6" />
+          <line x1="3" x2="21" y1="10" y2="10" />
+        </svg>
+        от 3 выдач на сотрудника
+      </span>
+    </div>
+
+    <div class="report-grid">
+      <div class="report-item">
+        <span class="report-name">Мария Орлова</span>
+        <span class="report-count" aria-label="4 выдачи">4</span>
+      </div>
+      <div class="report-item">
+        <span class="report-name">Иван Левин</span>
+        <span class="report-count" aria-label="3 выдачи">3</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Прокат фильмов «Кадр»</span>
+    <span>Учебный проект</span>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const label = btn.querySelector('.theme-label');
+      const saved = localStorage.getItem('kadr-theme');
+      const initial = saved || 'light';
+
+      root.setAttribute('data-theme', initial);
+
+      function updateThemeButton() {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        label.textContent = isDark ? 'Светлая' : 'Тёмная';
+        btn.title = isDark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        btn.setAttribute('aria-pressed', String(isDark));
+      }
+
+      updateThemeButton();
+
+      btn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('kadr-theme', next);
+        updateThemeButton();
+      });
+    })();
+  </script>
+</body>
+</html>
